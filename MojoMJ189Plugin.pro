@@ -6,5 +6,5 @@ TARGET    = MojoMJ189Plugin
 isEmpty(OPENRGB): OPENRGB = $$PWD/OpenRGB
 INCLUDEPATH += $$OPENRGB $$OPENRGB/RGBController $$OPENRGB/dependencies/json
 DEFINES  += QT_NO_DEBUG_OUTPUT
-HEADERS  += MojoDevice.h MojoPlugin.h
-SOURCES  += MojoDevice.cpp MojoPlugin.cpp
+HEADERS  += DisplayEditor.h MojoDevice.h MojoPlugin.h
+SOURCES  += DisplayEditor.cpp MojoDevice.cpp MojoPlugin.cpp

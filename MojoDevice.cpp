@@ -182,19 +182,41 @@ MojoProfile MojoDevice::ReadProfileOnce(uint8_t number)
     return data;
 }
 
-void MojoDevice::SendProfile(uint8_t number, const MojoProfile& data)
+/* Sends 128 bytes as two reports. */
+void MojoDevice::SendPackets(const uint8_t* data)
 {
-    Command(0x06, number, 128);
-    std::this_thread::sleep_for(64ms);
     for(int part = 0; part < 2; part++)
     {
         uint8_t packet[65] = {};
-        memcpy(packet + 1, data.data() + part * 64, 64);
+        memcpy(packet + 1, data + part * 64, 64);
         if(write(fd, packet, sizeof(packet)) != (ssize_t)sizeof(packet))
             throw MojoError("Could not send data to the mouse.");
         std::this_thread::sleep_for(16ms);
     }
+}
+
+void MojoDevice::SendProfile(uint8_t number, const MojoProfile& data)
+{
+    Command(0x06, number, 128);
+    std::this_thread::sleep_for(64ms);
+    SendPackets(data.data());
     std::this_thread::sleep_for(120ms);
+}
+
+void MojoDevice::SetDisplay(int mode, const MojoImage& image)
+{
+    if(mode == MOJO_DISPLAY_CUSTOM)
+    {
+        for(int page = 0; page < 4; page++)
+        {
+            Command(0x09, (uint8_t)page, 128);
+            std::this_thread::sleep_for(64ms);
+            SendPackets(image.data() + page * 128);
+            std::this_thread::sleep_for(80ms);
+        }
+    }
+    Command(0x0A, (uint8_t)mode);
+    std::this_thread::sleep_for(80ms);
 }
 
 /* One line per profile: "<number> <256 hex digits>" */

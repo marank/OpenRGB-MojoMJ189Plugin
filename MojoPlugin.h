@@ -40,7 +40,7 @@ public:
     void              SettingsManagerUpdated(unsigned int) override {}
 
 private:
-    enum { LIGHTS = 1, CONNECT = 2, RESTORE = 4, WHEEL = 8, DEVICE = 16, ZONE = 32 };
+    enum { LIGHTS = 1, CONNECT = 2, RESTORE = 4, WHEEL = 8, DEVICE = 16, ZONE = 32, DISPLAY = 64 };
     enum { ZONE_BODY = 0, ZONE_WHEEL = 1 };
 
     struct Light
@@ -75,6 +75,9 @@ private:
     std::chrono::steady_clock::time_point zone_event, device_event;
     Light Effective(unsigned int zone);
     void Restore();
+    void SendDisplay();
+    int       display_mode = 0;
+    MojoImage display_image{};
     void SetStatus(const std::string& text);
     std::string last_error;
     RGBController_Setup MakeSetup(const MojoDevice& device, const MojoProfile& data);

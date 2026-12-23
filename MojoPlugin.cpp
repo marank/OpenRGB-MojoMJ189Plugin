@@ -3,6 +3,8 @@
 
 #include <fstream>
 
+#include "DisplayEditor.h"
+
 #include <QPushButton>
 #include <QTime>
 #include <QVBoxLayout>
@@ -119,6 +121,15 @@ QWidget* MojoPlugin::GetWidget()
     layout->addWidget(search, 0, Qt::AlignLeft);
     layout->addWidget(restore, 0, Qt::AlignLeft);
     layout->addWidget(allow);
+    layout->addWidget(new DisplayEditor([this](int mode, const MojoImage& image)
+    {
+        {
+            std::lock_guard<std::mutex> guard(lock);
+            display_mode  = mode;
+            display_image = image;
+        }
+        Request(DISPLAY, 0);
+    }));
     layout->addStretch();
 
     connect(search,  &QPushButton::clicked, this, [this] { Request(CONNECT, 0); });
@@ -205,6 +216,7 @@ void MojoPlugin::Work()
             if((what & LIGHTS) && !(what & RESTORE)) Write(what & WHEEL);
             if(what & RESTORE)                       Restore();
             if((what & CONNECT) && !last)            Connect();
+            if(what & DISPLAY)                       SendDisplay();
         }
         catch(const std::exception& e)
         {
@@ -416,4 +428,32 @@ void MojoPlugin::Restore()
     }
     Connect();
     SetStatus("Original lighting restored.");
+}
+
+void MojoPlugin::SendDisplay()
+{
+    int       mode;
+    MojoImage image;
+    {
+        std::lock_guard<std::mutex> guard(lock);
+        mode  = display_mode;
+        image = display_image;
+    }
+    for(int attempt = 1; ; attempt++)
+    {
+        MojoDevice device;
+        if(device.version != MOJO_TESTED_VERSION && !allow_untested)
+            throw MojoError("Device version is untested, nothing was changed.");
+        try
+        {
+            device.SetDisplay(mode, image);
+            break;
+        }
+        catch(const MojoError&)
+        {
+            if(attempt >= 3) throw;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(300));
+    }
+    SetStatus("Sent to the side display. The mouse cannot confirm what it shows.");
 }

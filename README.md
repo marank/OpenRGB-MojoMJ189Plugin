@@ -13,6 +13,7 @@ The mouse appears as one device with two zones:
 
 - Changes to the entire device apply to both zones. In Rainbow mode, the wheel keeps its color.
 - Settings are stored in the mouse and do not need OpenRGB to keep running.
+- The side display (96 × 39 pixels, monochrome) can show text, a picture, the MOJO logo, DPI value, sensor information, polling rate or firmware version, or be turned blank. It is set under **Settings → MOJO MJ-189**.
 - The original lighting is backed up before the first change and can be restored under **Settings → MOJO MJ-189**.
 
 ## Requirements
@@ -51,7 +52,8 @@ The OpenRGB source must match the plugin API of your installed version. The Qt v
 - No direct mode or software effects. The mouse stores every change permanently, so constant updates could wear out its memory.
 - Only device version `0316` is known to work. Writing to other versions is disabled unless you allow it in the plugin settings.
 - Changing the wheel sets the same color for all DPI stages.
-- DPI, buttons and the side display are not supported.
+- The side display cannot be read back, so its previous content cannot be backed up or restored. Animations and live data are not supported.
+- DPI and button settings are not supported.
 
 ## Troubleshooting
 
