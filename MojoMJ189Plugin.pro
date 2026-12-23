@@ -1,0 +1,10 @@
+# qmake6 OPENRGB=/path/to/OpenRGB && make
+QT       += core gui widgets
+TEMPLATE  = lib
+CONFIG   += plugin c++17 release
+TARGET    = MojoMJ189Plugin
+isEmpty(OPENRGB): OPENRGB = $$PWD/OpenRGB
+INCLUDEPATH += $$OPENRGB $$OPENRGB/RGBController $$OPENRGB/dependencies/json
+DEFINES  += QT_NO_DEBUG_OUTPUT
+HEADERS  += MojoDevice.h MojoPlugin.h
+SOURCES  += MojoDevice.cpp MojoPlugin.cpp

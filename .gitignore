@@ -1,0 +1,7 @@
+build/
+OpenRGB/
+Makefile
+.qmake.stash
+moc_*
+*.o
+*.so
