@@ -33,6 +33,14 @@ The mouse appears as one device with two zones:
 2. In OpenRGB, open **Settings → Plugins → Install Plugin** and select `libMojoMJ189Plugin.so`.
 3. Restart OpenRGB.
 
+## Display images
+
+The `images` folder contains ready-made pictures for the side display. Select **Picture**, choose a file and click **Send to display**.
+
+![Preview of the included images](docs/images.png)
+
+Your own pictures work best as pure black and white at 96 × 39 pixels. Other sizes and colors are scaled and dithered automatically.
+
 ## Building
 
 On Debian, Ubuntu or Linux Mint:
