@@ -23,15 +23,16 @@ The mouse appears as one device with two zones:
 
 ## Installation
 
-1. Allow access to the mouse, then reconnect it:
+1. Create a udev rule to allow access to the mouse, then reconnect it:
 
    ```bash
-   sudo cp 70-mojo-mj189.rules /etc/udev/rules.d/
+   echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="260d", ATTRS{idProduct}=="1027", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-mojo-mj189.rules
    sudo udevadm control --reload
    ```
 
-2. In OpenRGB, open **Settings → Plugins → Install Plugin** and select `libMojoMJ189Plugin.so`.
-3. Restart OpenRGB.
+2. Download `libMojoMJ189Plugin.so` from the [latest release](https://github.com/marank/OpenRGB-MojoMJ189Plugin/releases/latest).
+3. In OpenRGB, open **Settings → Plugins → Install Plugin** and select the file.
+4. Restart OpenRGB.
 
 ## Display images
 
@@ -69,7 +70,7 @@ The plugin page under **Settings → MOJO MJ-189** shows the connection status a
 
 | Message | Solution |
 | --- | --- |
-| No access to /dev/hidraw… | Install the udev rule and reconnect the mouse. |
+| No access to /dev/hidraw… | Create the udev rule (see Installation) and reconnect the mouse. |
 | No MOJO MJ-189 found | Check that `lsusb` lists `260d:1027`. |
 
 ## Credits and license
